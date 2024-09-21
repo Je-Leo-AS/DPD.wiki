@@ -56,5 +56,3 @@ A função `cast_to_limited()` é responsável por readequar o número resultant
 Este processo é repetido ao longo dos ciclos de clock, gerando uma **matriz triangular** que armazena as potências dos sinais processados ao longo do tempo.
 
 ---
-
-Se precisar de mais detalhes ou ajustes, estou à disposição!
