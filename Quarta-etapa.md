@@ -59,28 +59,3 @@ END PROCEDURE;
 ### Resultado:
 
 A cada ciclo de clock, o processo soma os valores da matriz de multiplicação e gera um único valor complexo, que é atribuído ao sinal de saída `U_signal_out`. Esse processo garante que os valores multiplicados sejam somados de forma sincrônica, proporcionando a saída correta em cada batida do clock.
-
----
-
-Se precisar de mais informações ou ajustes, estou por aqui!sum_matrix_elements(multiplic, vsum);
-		U_signal_out <= vsum;
-    	END PROCESS;
-
-	PROCEDURE sum_matrix_elements(matrix : IN Array_signals_multip; signal_result : OUT complex_number) IS
-	variable result : complex_number := (reall => 0, imag => 0);
-	BEGIN
-		-- Inicializa o resultado
-		result.reall := 0;
-		result.imag := 0;
-
-		-- Loop pelos sinais usados
-		FOR i IN matrix'RANGE LOOP
-			-- Loop pelos graus do polin�mio
-			FOR j IN matrix(i)'RANGE LOOP
-				-- Soma as partes reais e imagin�rias
-				result.reall := result.reall + matrix(i)(j).reall;
-				result.imag := result.imag + matrix(i)(j).imag;
-			END LOOP;
-		END LOOP;
-		signal_result := result;
-	END PROCEDURE;
